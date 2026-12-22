@@ -1,0 +1,2017 @@
+{
+  "infobars": [],
+  "keys": [
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/editor.png",
+        "name": "Editor",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/editor.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Shows the Blender editor under the mouse; press: the pages follow the editors, or the modes only",
+        "uuid": "jaipasdblazz.banana-deck.editor",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.0.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/editor.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/operator.png",
+        "name": "Operator",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/operator.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/operator.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Runs a Blender operator with its arguments, opens a menu or picks a tool",
+        "uuid": "jaipasdblazz.banana-deck.operator",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.1.0",
+      "current_state": 0,
+      "settings": {
+        "args": {},
+        "execute": false,
+        "idname": "builtin.brush",
+        "kind": "tool",
+        "label": "Back",
+        "icon": "mode-sculpt"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/operator.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.2.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.3.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.4.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.5.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.6.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.7.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/mode.png",
+        "name": "Mode",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/mode.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/mode.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switches to a Blender mode; the key of the active mode lights up",
+        "uuid": "jaipasdblazz.banana-deck.mode",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.8.0",
+      "current_state": 0,
+      "settings": {
+        "mode": "",
+        "toggle": false
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/mode.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.9.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.10.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.11.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.12.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.13.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.14.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.15.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+        "name": "Shortcut",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/shortcut.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Sends a key combination to Blender (real keystroke or mode shortcut)",
+        "uuid": "jaipasdblazz.banana-deck.shortcut",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.16.0",
+      "current_state": 0,
+      "settings": {
+        "alt": false,
+        "ctrl": false,
+        "hold": true,
+        "key": "LEFT_SHIFT",
+        "label": "Shift",
+        "oskey": false,
+        "shift": false,
+        "via": "clavier"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.17.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.18.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.19.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.20.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.21.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.22.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.23.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+        "name": "Shortcut",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/shortcut.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Sends a key combination to Blender (real keystroke or mode shortcut)",
+        "uuid": "jaipasdblazz.banana-deck.shortcut",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.24.0",
+      "current_state": 0,
+      "settings": {
+        "alt": false,
+        "ctrl": false,
+        "hold": true,
+        "key": "LEFT_CTRL",
+        "oskey": false,
+        "shift": false,
+        "via": "clavier"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+        "name": "Shortcut",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/shortcut.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Sends a key combination to Blender (real keystroke or mode shortcut)",
+        "uuid": "jaipasdblazz.banana-deck.shortcut",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.25.0",
+      "current_state": 0,
+      "settings": {
+        "alt": false,
+        "ctrl": false,
+        "hold": true,
+        "key": "LEFT_ALT",
+        "oskey": false,
+        "shift": false,
+        "via": "clavier"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.26.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.27.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/icon.png",
+        "name": "Slot",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/slot.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Empty key that “Add to deck” fills from Blender",
+        "uuid": "jaipasdblazz.banana-deck.slot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.28.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/slot-free.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+        "name": "Shortcut",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/shortcut.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Sends a key combination to Blender (real keystroke or mode shortcut)",
+        "uuid": "jaipasdblazz.banana-deck.shortcut",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.29.0",
+      "current_state": 0,
+      "settings": {
+        "alt": false,
+        "ctrl": true,
+        "key": "S",
+        "label": "Save",
+        "oskey": false,
+        "shift": false,
+        "via": "clavier"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+        "name": "Shortcut",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/shortcut.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Sends a key combination to Blender (real keystroke or mode shortcut)",
+        "uuid": "jaipasdblazz.banana-deck.shortcut",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.30.0",
+      "current_state": 0,
+      "settings": {
+        "alt": false,
+        "ctrl": true,
+        "key": "Z",
+        "label": "Undo",
+        "oskey": false,
+        "shift": false,
+        "via": "clavier"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+        "name": "Shortcut",
+        "plugin": "jaipasdblazz.banana-deck.sdPlugin",
+        "property_inspector": "plugins/jaipasdblazz.banana-deck.sdPlugin/pi/shortcut.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Sends a key combination to Blender (real keystroke or mode shortcut)",
+        "uuid": "jaipasdblazz.banana-deck.shortcut",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.31.0",
+      "current_state": 0,
+      "settings": {
+        "alt": false,
+        "ctrl": true,
+        "key": "Z",
+        "label": "Redo",
+        "oskey": false,
+        "shift": true,
+        "via": "clavier"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/jaipasdblazz.banana-deck.sdPlugin/imgs/shortcut.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    }
+  ],
+  "sliders": []
+}

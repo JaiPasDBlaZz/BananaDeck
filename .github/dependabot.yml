@@ -1,0 +1,18 @@
+# Dependabot opens a pull request when a crate or a GitHub action has a new version.
+# One grouped pull request per kind, once a week; security fixes come as soon as they exist.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      crates:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

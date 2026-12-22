@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Blender mode</title>
+<link rel="stylesheet" href="lib/pi.css">
+<script src="lib/pi.js"></script>
+</head>
+<body>
+<script>
+	const { h, field, chips, MODES } = PI;
+	const ORDER = ['OBJECT', 'EDIT', 'SCULPT', 'POSE', 'WEIGHT_PAINT', 'VERTEX_PAINT', 'TEXTURE_PAINT', 'PARTICLE_EDIT', 'SCULPT_CURVES',
+		'PAINT_GREASE_PENCIL', 'SCULPT_GREASE_PENCIL', 'WEIGHT_GREASE_PENCIL', 'VERTEX_GREASE_PENCIL'];
+	PI.start({
+		title: 'Mode', icon: 'mode', accent: '#E6E7EA',
+		ready(pi) {
+			const options = [{ value: '', label: 'Toggle mode (Tab key)', color: '#E6E7EA' }]
+				.concat(ORDER.map((id) => ({ value: id, label: MODES[id].label, color: MODES[id].color })));
+			const modes = chips('Mode', options, PI.setMode(pi.settings.mode), (mode) => pi.save({ mode }));
+			const toggle = h('input', { type: 'checkbox', checked: !!pi.settings.toggle, onchange: () => pi.save({ toggle: toggle.checked }) });
+			document.body.append(
+				field('Mode', modes),
+				h('label', { class: 'pi-row' }, h('span', {}, 'Toggle'), toggle),
+				h('p', { class: 'pi-hint' }, 'Toggle: a second press on the active mode goes back to the previous mode.'),
+				h('p', { class: 'pi-hint' }, 'Toggle mode: the key shows the current mode and is a Tab key (pressed and released like Tab). Blender must have focus.'));
+			pi.onSettings((s) => { modes.value = PI.setMode(s.mode); toggle.checked = !!s.toggle; });
+		}
+	});
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Shortcut</title>
+<link rel="stylesheet" href="lib/pi.css">
+<script src="lib/pi.js"></script>
+</head>
+<body>
+<script>
+	/* Click “Change” and type the combination. Keys that cannot be
+	   typed here (numpad without a numpad, Esc, F1–F12) are offered below:
+	   a click takes them, with Ctrl/Shift/Alt held during the click. */
+	const { h, field, seg, keyPreview } = PI;
+
+	/* KeyboardEvent.code → Blender event name (src/keyboard.rs). */
+	const CODES = {
+		Escape: 'ESC', Tab: 'TAB', Enter: 'RET', Space: 'SPACE', Delete: 'DEL', Backspace: 'BACK_SPACE', Home: 'HOME', End: 'END',
+		PageUp: 'PAGE_UP', PageDown: 'PAGE_DOWN', ArrowUp: 'UP_ARROW', ArrowDown: 'DOWN_ARROW', ArrowLeft: 'LEFT_ARROW', ArrowRight: 'RIGHT_ARROW',
+		NumpadAdd: 'NUMPAD_PLUS', NumpadSubtract: 'NUMPAD_MINUS', NumpadMultiply: 'NUMPAD_ASTERIX', NumpadDivide: 'NUMPAD_SLASH',
+		NumpadDecimal: 'NUMPAD_PERIOD', NumpadEnter: 'NUMPAD_ENTER', Minus: 'MINUS', Period: 'PERIOD', Comma: 'COMMA', Slash: 'SLASH',
+		Backquote: 'ACCENT_GRAVE', Semicolon: 'SEMI_COLON', Quote: 'QUOTE', BracketLeft: 'LEFT_BRACKET', BracketRight: 'RIGHT_BRACKET',
+		Backslash: 'BACK_SLASH', Equal: 'EQUAL', ShiftLeft: 'LEFT_SHIFT', ShiftRight: 'LEFT_SHIFT', ControlLeft: 'LEFT_CTRL', ControlRight: 'LEFT_CTRL',
+		AltLeft: 'LEFT_ALT', AltRight: 'LEFT_ALT', MetaLeft: 'OSKEY', MetaRight: 'OSKEY', OSLeft: 'OSKEY', OSRight: 'OSKEY'
+	};
+	const DIGITS = ['ZERO', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE'];
+	const MODIFIERS = ['LEFT_SHIFT', 'LEFT_CTRL', 'LEFT_ALT', 'OSKEY'];
+	/* A letter is the one printed on the key (`key`), not its place on a QWERTY keyboard
+	   (`code`): on AZERTY, the A key must give A, as Blender reads it. */
+	const fromEvent = (e) => (/^[a-zA-Z]$/.test(e.key || '') ? e.key.toUpperCase() : fromCode(e.code));
+	const fromCode = (code) => {
+		if (CODES[code]) return CODES[code];
+		let m;
+		if ((m = /^Key([A-Z])$/.exec(code))) return m[1];
+		if ((m = /^Digit(\d)$/.exec(code))) return DIGITS[+m[1]];
+		if ((m = /^Numpad(\d)$/.exec(code))) return 'NUMPAD_' + m[1];
+		if ((m = /^F(\d{1,2})$/.exec(code)) && +m[1] <= 12) return code;
+		return null;
+	};
+
+	PI.start({
+		title: 'Shortcut', icon: 'shortcut', accent: '#E6E7EA',
+		ready(pi) {
+			const platform = ((pi.info.application || {}).platform || navigator.platform || '').toLowerCase();
+			const os = platform.startsWith('mac') ? 'mac' : platform.startsWith('win') ? 'windows' : 'linux';
+			const NAMES = os === 'mac'
+				? { ctrl: '⌃ Ctrl', shift: '⇧ Shift', alt: '⌥ Option', oskey: '⌘ Cmd' }
+				: { ctrl: 'Ctrl', shift: 'Shift', alt: 'Alt', oskey: os === 'windows' ? 'Win' : 'Super' };
+			const KEYNAMES = {
+				ESC: 'Esc', TAB: 'Tab', RET: 'Enter', SPACE: 'Space', DEL: 'Del', BACK_SPACE: 'Backspace', HOME: 'Home', END: 'End',
+				PAGE_UP: 'Pg ↑', PAGE_DOWN: 'Pg ↓', UP_ARROW: '↑', DOWN_ARROW: '↓', LEFT_ARROW: '←', RIGHT_ARROW: '→',
+				NUMPAD_PLUS: 'Num +', NUMPAD_MINUS: 'Num −', NUMPAD_ASTERIX: 'Num *', NUMPAD_SLASH: 'Num /', NUMPAD_PERIOD: 'Num .',
+				NUMPAD_ENTER: 'Num Enter', MINUS: '-', PERIOD: '.', COMMA: ',', SLASH: '/', ACCENT_GRAVE: '`',
+				SEMI_COLON: ';', QUOTE: "'", LEFT_BRACKET: '[', RIGHT_BRACKET: ']', BACK_SLASH: '\\', EQUAL: '=',
+				LEFT_SHIFT: NAMES.shift, LEFT_CTRL: NAMES.ctrl, LEFT_ALT: NAMES.alt, OSKEY: NAMES.oskey
+			};
+			const keyName = (k) => KEYNAMES[k] || (k.startsWith('NUMPAD_') ? 'Num ' + k.slice(7) : DIGITS.includes(k) ? String(DIGITS.indexOf(k)) : k);
+			const caps = (s) => {
+				const list = ['ctrl', 'shift', 'alt', 'oskey'].filter((m) => s[m]).map((m) => NAMES[m]);
+				if (s.key && !list.includes(keyName(s.key))) list.push(keyName(s.key));
+				return list;
+			};
+
+			/* Combination: keys shown, “Change” starts the capture. */
+			const keys = h('div', { class: 'pi-keys', 'aria-live': 'polite' });
+			const change = h('button', { type: 'button', class: 'pi-button' }, 'Change');
+			const help = h('p', { class: 'pi-hint' });
+			const combo = h('div', { class: 'pi-combo', tabindex: '-1' }, keys, change);
+			let capturing = false, held = {};
+			const draw = (s, pending) => {
+				const list = caps(s);
+				keys.replaceChildren(...(list.length ? list.map((k) => h('kbd', { class: 'pi-kbd' }, k)) : [h('span', { class: 'pi-hint' }, 'No key')]),
+					...(pending ? [h('span', { class: 'pi-hint' }, '+ …')] : []));
+				combo.classList.toggle('is-capturing', capturing);
+				change.textContent = capturing ? 'Cancel' : 'Change';
+				help.textContent = capturing ? 'Press the combination. Click elsewhere to cancel.' : '';
+			};
+			const settle = (patch) => {
+				capturing = false; held = {};
+				pi.save(Object.assign({ ctrl: false, shift: false, alt: false, oskey: false }, patch));
+				// A modifier key alone is held rather than typed.
+				if (MODIFIERS.includes(patch.key) && (pi.settings.via || 'clavier') === 'clavier' && !pi.settings.hold) { pi.save({ hold: true }); holdBox.checked = true; }
+				draw(pi.settings);
+			};
+			const mods = (e) => ({ ctrl: e.ctrlKey, shift: e.shiftKey, alt: e.altKey, oskey: e.metaKey });
+			const start = () => { capturing = true; held = {}; combo.focus(); draw({}, true); };
+			const stop = () => { capturing = false; held = {}; draw(pi.settings); };
+			change.onclick = () => (capturing ? stop() : start());
+			combo.addEventListener('blur', (e) => { if (capturing && !combo.contains(e.relatedTarget)) stop(); });
+			combo.addEventListener('keydown', (e) => {
+				if (!capturing) return;
+				e.preventDefault(); e.stopPropagation();
+				const k = fromEvent(e);
+				if (!k) return;
+				if (MODIFIERS.includes(k)) { held = mods(e); draw(held, true); return; }
+				settle(Object.assign(mods(e), { key: k }));
+			});
+			combo.addEventListener('keyup', (e) => {
+				if (!capturing) return;
+				e.preventDefault();
+				const k = fromCode(e.code);
+				// Released alone: the modifier key is the key.
+				if (k && MODIFIERS.includes(k)) {
+					const m = { LEFT_SHIFT: 'shift', LEFT_CTRL: 'ctrl', LEFT_ALT: 'alt', OSKEY: 'oskey' }[k];
+					const others = Object.assign({}, held, { [m]: false });
+					settle(Object.assign(others, { key: k }));
+				}
+			});
+
+			/* Keys that cannot always be typed here. */
+			const SPECIALS = ['ESC', 'NUMPAD_0', 'NUMPAD_1', 'NUMPAD_2', 'NUMPAD_3', 'NUMPAD_4', 'NUMPAD_5', 'NUMPAD_6', 'NUMPAD_7', 'NUMPAD_8', 'NUMPAD_9',
+				'NUMPAD_PERIOD', 'NUMPAD_PLUS', 'NUMPAD_MINUS', 'NUMPAD_ASTERIX', 'NUMPAD_SLASH', 'NUMPAD_ENTER',
+				'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12'];
+			const specials = h('div', { class: 'pi-chips' }, ...SPECIALS.map((k) => h('button', {
+				type: 'button', class: 'pi-chip', title: 'Hold Ctrl, Shift or Alt while clicking to add them',
+				onmousedown: (e) => e.preventDefault(),
+				onclick: (e) => settle(Object.assign(mods(e), { key: k }))
+			}, keyName(k))));
+
+			/* Send, hold, mode, label (as before). */
+			const s = pi.settings;
+			const holdBox = h('input', { type: 'checkbox', checked: !!s.hold, onchange: () => pi.save({ hold: holdBox.checked }) });
+			const holdRow = h('label', { class: 'pi-check' }, holdBox, h('span', {}, h('b', {}, 'Hold'), ' The key stays down as long as you hold the deck key.'));
+			const mode = PI.pick([{ value: '', label: 'Current mode' }].concat(PI.SET_MODES.map(([id, m]) => ({ value: id, label: m.label }))),
+				PI.setMode(s.mode), (value) => pi.save({ mode: value }), { label: 'Mode first', placeholder: 'Search a mode' });
+			const modeField = field('Mode first', mode);
+			const hint = h('p', { class: 'pi-hint' });
+			const macNote = h('div', { class: 'pi-stale' }, h('span', {}, 'macOS blocks keystrokes until the Stream Deck app is allowed: System Settings, Privacy & Security, Accessibility.'));
+			const refresh = (via) => {
+				holdRow.hidden = via === 'blender';
+				modeField.hidden = via !== 'blender';
+				macNote.hidden = !(os === 'mac' && via !== 'blender');
+				hint.textContent = via === 'blender'
+					? 'The bridge runs the mode shortcut in Blender: no focus needed, but nothing during a move.'
+					: 'Real keystroke: Blender must be in front. Also works during a move (Esc, X, Y, Z).';
+			};
+			const via = seg('Send', [{ value: 'clavier', label: 'Keystroke' }, { value: 'blender', label: 'In Blender' }], s.via || 'clavier',
+				(v) => { pi.save({ via: v }); refresh(v); });
+			const label = h('input', { class: 'pi-input', value: s.label || '', placeholder: 'Empty: the combination', onchange: () => pi.save({ label: label.value.trim() }) });
+
+			document.body.append(
+				h('div', { class: 'pi-field' }, h('span', { class: 'pi-label' }, 'Combination'), combo, help),
+				field('Keys to pick', specials),
+				h('div', { class: 'pi-field' }, h('span', { class: 'pi-label' }, 'Send'), via, hint),
+				macNote, holdRow, modeField, field('Label', label), PI.lookPicker(pi), keyPreview(pi));
+			refresh(s.via || 'clavier');
+			draw(s);
+			pi.onSettings((next) => { if (!capturing) draw(next); });
+		}
+	});
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Share an icon pack or pages
+    url: https://discord.gg/JpmWuTXefY
+    about: Post the file on the BananaDeck Discord.
+  - name: Report a vulnerability
+    url: https://github.com/JaiPasDBlaZz/BananaDeck/security/advisories/new
+    about: Privately, never in a public issue.
+  - name: BlueBerry
+    url: https://github.com/JaiPasDBlaZz/BlueBerry/issues/new/choose
+    about: The Blender add-on, its API and the Install everything installer.
