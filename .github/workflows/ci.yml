@@ -1,0 +1,152 @@
+# Tests on the three OSes, then binaries and the .streamDeckPlugin package.
+#
+# - Linux x86_64 and aarch64 (OpenDeck), built on Ubuntu 22.04 for an older glibc;
+# - Windows x86_64 (Elgato app);
+# - macOS universal x86_64 + aarch64 (lipo), ad hoc signed (Elgato app).
+# The package holds the four binaries; on a release, it is attached to it.
+name: CI
+
+# On pull requests, when a release is published, or by hand from the Actions tab:
+# no run on every push.
+on:
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+# The package job asks for more, to attach its file to a release.
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  PLUGIN: jaipasdblazz.banana-deck.sdPlugin
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+
+  # Known flaws in the crates of Cargo.lock (RustSec). On its own: it does not hold the package back.
+  audit:
+    name: Dependencies (cargo audit)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        with:
+          tool: cargo-audit
+      - run: cargo audit
+
+  build:
+    name: Binary ${{ matrix.name }}
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-x86_64
+            os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            out: banana-deck-linux-x86_64
+          - name: linux-aarch64
+            os: ubuntu-22.04-arm
+            target: aarch64-unknown-linux-gnu
+            out: banana-deck-linux-aarch64
+          - name: windows
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            out: banana-deck.exe
+          - name: macos
+            os: macos-latest
+            target: aarch64-apple-darwin x86_64-apple-darwin
+            out: banana-deck-macos
+    runs-on: ${{ matrix.os }}
+    # ARM Linux runners are not offered everywhere: the package is built without them.
+    continue-on-error: ${{ matrix.name == 'linux-aarch64' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || matrix.target }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.name }}
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev
+      - name: Build
+        shell: bash
+        run: |
+          mkdir -p out
+          for t in ${{ matrix.target }}; do cargo build --release --locked --target "$t"; done
+          case "${{ runner.os }}" in
+            macOS)
+              lipo -create -output "out/${{ matrix.out }}" \
+                target/aarch64-apple-darwin/release/banana-deck target/x86_64-apple-darwin/release/banana-deck
+              codesign --force --sign - "out/${{ matrix.out }}"
+              lipo -info "out/${{ matrix.out }}"
+              ;;
+            Windows) cp "target/${{ matrix.target }}/release/banana-deck.exe" "out/${{ matrix.out }}" ;;
+            *) cp "target/${{ matrix.target }}/release/banana-deck" "out/${{ matrix.out }}" ;;
+          esac
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bin-${{ matrix.name }}
+          path: out/${{ matrix.out }}
+          if-no-files-found: error
+
+  package:
+    name: .streamDeckPlugin package
+    needs: build
+    if: ${{ !cancelled() && needs.build.result != 'skipped' }}
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: bin-*
+          path: bins
+          merge-multiple: true
+      - name: Assemble
+        run: |
+          set -eu
+          for f in banana-deck-linux-x86_64 banana-deck.exe banana-deck-macos; do
+            test -f "bins/$f" || { echo "missing binary: $f" >&2; exit 1; }
+          done
+          mkdir -p "plugin/$PLUGIN/bin" dist
+          cp bins/* "plugin/$PLUGIN/bin/"
+          cp LICENSE "plugin/$PLUGIN/"
+          chmod +x "plugin/$PLUGIN/bin/"banana-deck-*
+          ls -l "plugin/$PLUGIN/bin"
+          cd plugin && zip -r -X "../dist/${PLUGIN%.sdPlugin}.streamDeckPlugin" "$PLUGIN" -x "$PLUGIN/logs/*"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: streamDeckPlugin
+          path: dist/*.streamDeckPlugin
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/*.streamDeckPlugin --repo "$GITHUB_REPOSITORY" --clobber
+    permissions:
+      contents: write

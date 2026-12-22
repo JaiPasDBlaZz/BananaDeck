@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Dial</title>
+<link rel="stylesheet" href="lib/pi.css">
+<script src="lib/pi.js"></script>
+</head>
+<body>
+<script>
+	const { h, field, chips, MODES } = PI;
+	const CONTROLS = { size: 'Size', strength: 'Strength', weight: 'Weight', angle: 'Texture angle', mask_angle: 'Mask angle' };
+	const TARGETS = [
+		{ value: 'brush', label: 'Brush setting' },
+		{ value: 'frame', label: 'Frame' },
+		{ value: 'path', label: 'Any value' },
+	];
+	PI.start({
+		title: 'Dial', icon: 'radial', accent: '#F08A66',
+		ready(pi) {
+			const target = () => pi.settings.target || 'brush';
+			const box = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px' } });
+			const brushBox = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px' } });
+			const path = h('input', { class: 'pi-input pi-mono', spellcheck: 'false', placeholder: 'active_object.location[2]',
+				value: pi.settings.path || '', onchange: () => pi.save({ path: path.value.trim() }) });
+			const pathBox = field('Data path', path, 'Any number from bpy.context, as in Python.');
+			const step = h('input', { class: 'pi-input', type: 'number', min: '0', step: 'any', placeholder: 'default',
+				value: pi.settings.step ? String(pi.settings.step) : '', onchange: () => pi.save({ step: Number(step.value) || 0 }) });
+			const label = h('input', { class: 'pi-input', placeholder: 'automatic', value: pi.settings.label || '',
+				onchange: () => pi.save({ label: label.value.trim() }) });
+			const use = () => pi.settings.kind === 'actions' ? 'actions' : 'value';
+			const valueBox = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px' } });
+			const actionsBox = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px' } });
+			const draw = () => {
+				valueBox.hidden = use() !== 'value';
+				actionsBox.hidden = use() !== 'actions';
+				brushBox.hidden = target() !== 'brush';
+				pathBox.hidden = target() !== 'path';
+			};
+			/* One action of the dial: nothing, a key combination or an operator. */
+			const stepEditor = (name, title) => {
+				const current = () => Object.assign({ kind: '', key: '', ctrl: false, shift: false, alt: false, oskey: false, idname: '', args: {} }, pi.settings[name] || {});
+				const save = (patch) => pi.save({ [name]: Object.assign(current(), patch) });
+				const key = h('input', { class: 'pi-input pi-mono', spellcheck: 'false', placeholder: 'RIGHT_ARROW, NUMPAD_PLUS, F…',
+					value: current().key, onchange: () => save({ key: key.value.trim().toUpperCase() }) });
+				const mod = (m, text) => {
+					const box = h('input', { type: 'checkbox', checked: !!current()[m], onchange: () => save({ [m]: box.checked }) });
+					return h('label', { class: 'pi-check' }, box, h('span', {}, text));
+				};
+				const shortcutBox = h('div', {}, field('Key', key, 'Blender key name, sent as a real keystroke (Blender must have focus).'),
+					h('div', { style: { display: 'flex', gap: '12px' } }, mod('ctrl', 'Ctrl'), mod('shift', 'Shift'), mod('alt', 'Alt'), mod('oskey', 'Cmd / Win')));
+				const idname = h('input', { class: 'pi-input pi-mono', spellcheck: 'false', placeholder: 'screen.frame_offset',
+					value: current().idname, onchange: () => save({ idname: idname.value.trim() }) });
+				const args = h('input', { class: 'pi-input pi-mono', spellcheck: 'false', placeholder: '{"delta": 1}',
+					value: Object.keys(current().args || {}).length ? JSON.stringify(current().args) : '',
+					onchange: () => {
+						let value = null;
+						try { value = args.value.trim() ? JSON.parse(args.value) : {}; } catch (e) { /* refused below */ }
+						const valid = !!value && typeof value === 'object' && !Array.isArray(value);
+						args.classList.toggle('is-invalid', !valid);
+						if (valid) save({ args: value });
+					} });
+				const operatorBox = h('div', {}, field('Operator', idname), field('Arguments (JSON)', args));
+				const show = () => {
+					shortcutBox.hidden = current().kind !== 'shortcut';
+					operatorBox.hidden = current().kind !== 'operator';
+				};
+				const kinds = chips(title, [{ value: '', label: 'Nothing' }, { value: 'shortcut', label: 'Shortcut' }, { value: 'operator', label: 'Operator' }],
+					current().kind, (kind) => { save({ kind }); show(); });
+				show();
+				return h('div', { class: 'pi-group' }, h('div', { class: 'pi-group-title' }, title), kinds, shortcutBox, operatorBox);
+			};
+			const uses = chips('Use', [{ value: 'value', label: 'Adjust a value' }, { value: 'actions', label: 'Actions' }], use(),
+				(value) => { pi.save({ kind: value }); draw(); });
+			const targets = chips('Adjusts', TARGETS, target(), (value) => { pi.save({ target: value }); draw(); });
+			valueBox.append(field('Adjusts', targets), brushBox, pathBox,
+				field('Step per tick', step, 'Empty: 5 px for a size, 0.05 for a strength, 5° for an angle, 1 otherwise.'),
+				h('p', { class: 'pi-hint' }, 'Turn to adjust. Hold the dial down while turning for a fine step (×10 for the frame).'));
+			actionsBox.append(stepEditor('right', 'Turn right'), stepEditor('left', 'Turn left'), stepEditor('press', 'Press'),
+				h('p', { class: 'pi-hint' }, 'One tick runs the action once.'));
+			box.append(field('Use', uses), valueBox, actionsBox, field('Caption', label));
+			document.body.append(box, PI.keyPreview(pi, 'On the strip'));
+			draw();
+			pi.load(brushBox, 'radial_controls', {}, (catalog) => {
+				const order = Object.keys(MODES);
+				const ids = Object.keys(catalog).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+				let mode = catalog[pi.settings.mode] ? pi.settings.mode : (catalog.SCULPT ? 'SCULPT' : ids[0]);
+				const list = h('div', { class: 'pi-list', role: 'radiogroup', 'aria-label': 'Setting' });
+				const drawControls = () => {
+					const controls = catalog[mode] || {};
+					if (target() === 'brush' && (!controls[pi.settings.control] || pi.settings.mode !== mode)) {
+						pi.save({ mode, control: Object.keys(controls)[0] || '' });
+					}
+					list.replaceChildren(...Object.keys(controls).map((id) => h('button', {
+						type: 'button', class: 'pi-item', role: 'radio', 'aria-checked': String(id === pi.settings.control),
+						'aria-selected': String(id === pi.settings.control),
+						onclick: () => { pi.save({ mode, control: id }); drawControls(); }
+					}, h('span', { class: 'pi-item-title', style: { flex: '1' } }, CONTROLS[id] || id))));
+				};
+				const modes = chips('Mode', ids.map((id) => ({ value: id, label: (MODES[id] || {}).label || id, color: (MODES[id] || {}).color })), mode,
+					(next) => { mode = next; drawControls(); });
+				brushBox.replaceChildren(field('Mode', modes), field('Setting', list));
+				drawControls();
+			});
+		}
+	});
+</script>
+</body>
+</html>

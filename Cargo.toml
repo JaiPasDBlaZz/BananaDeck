@@ -1,0 +1,52 @@
+[package]
+name = "banana-deck"
+version = "0.1.0"
+edition = "2024"
+description = "Native Stream Deck / OpenDeck plugin for BananaDeck: drive Blender from a Stream Deck"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/JaiPasDBlaZz/BananaDeck"
+publish = false
+
+[lib]
+name = "banana_deck"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.23"
+enigo = { version = "0.6.1", default-features = false }
+futures-util = "0.3"
+log = "0.4"
+openaction = "2.8"
+roxmltree = "0.21.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+simplelog = "0.12"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "process", "sync", "time"] }
+# Same version as openaction: a single WebSocket stack in the binary.
+tokio-tungstenite = "0.30"
+# Elgato profiles (src/imports.rs, examples/build_elgato_profiles.rs).
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
+
+# Linux: enigo for the RemoteDesktop portal (libei) alone. It sends each key through every backend
+# it is built with: with its `x11rb` or `wayland` too, keys arrive twice. The other crates are for
+# the X11 and virtual keyboard methods of src/keyboard/linux.rs.
+[target.'cfg(target_os = "linux")'.dependencies]
+enigo = { version = "0.6.1", default-features = false, features = ["libei_tokio"] }
+rustix = { version = "1", features = ["fs"] }
+wayland-client = "0.31"
+wayland-protocols-misc = { version = "0.3", features = ["client"] }
+x11rb = { version = "0.14", features = ["xkb", "xtest"] }
+xkbcommon = { version = "0.9", default-features = false }
+xkeysym = "0.2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+# No `panic = "abort"`: enigo panics without a usable portal, see src/keyboard.rs.
+
+# A small compositor for tests/virtual_keyboard.rs.
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+wayland-protocols-misc = { version = "0.3", features = ["server"] }
+wayland-server = "0.31"

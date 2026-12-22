@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Radial Control</title>
+<link rel="stylesheet" href="lib/pi.css">
+<script src="lib/pi.js"></script>
+</head>
+<body>
+<script>
+	const { h, field, chips, MODES } = PI;
+	const CONTROLS = { size: 'Size', strength: 'Strength', weight: 'Weight', angle: 'Texture angle', mask_angle: 'Mask angle' };
+	const format = (control, value) => value === undefined || value === null ? ''
+		: control === 'size' ? Math.round(value) + ' px'
+		: control.includes('angle') ? Math.round(value * 180 / Math.PI) + '°'
+		: Number(value).toFixed(2);
+	PI.start({
+		title: 'Radial Control', icon: 'radial', accent: '#F08A66',
+		ready(pi) {
+			const box = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px' } });
+			document.body.append(box, h('p', { class: 'pi-hint' }, 'A press opens the mouse adjustment, like F or Shift F in Blender.'), PI.keyPreview(pi, 'On the key, live value'));
+			pi.load(box, 'radial_controls', {}, (catalog) => {
+				const order = Object.keys(MODES);
+				const ids = Object.keys(catalog).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+				let mode = catalog[pi.settings.mode] ? pi.settings.mode : (catalog.SCULPT ? 'SCULPT' : ids[0]);
+				const list = h('div', { class: 'pi-list', role: 'radiogroup', 'aria-label': 'Setting' });
+				const drawControls = () => {
+					const controls = catalog[mode] || {};
+					document.documentElement.style.setProperty('--accent', (MODES[mode] || {}).color || '#8AB6F7');
+					if (!controls[pi.settings.control] || pi.settings.mode !== mode) pi.save({ mode, control: Object.keys(controls)[0] || '' });
+					list.replaceChildren(...Object.entries(controls).map(([id, block]) => h('button', {
+						type: 'button', class: 'pi-item', role: 'radio', 'aria-checked': String(id === pi.settings.control),
+						'aria-selected': String(id === pi.settings.control),
+						onclick: () => { pi.save({ mode, control: id }); drawControls(); }
+					}, h('span', { class: 'pi-item-title', style: { flex: '1' } }, CONTROLS[id] || id), h('span', { style: { color: '#C9CCD3' } }, format(id, block.value)))));
+				};
+				const modes = PI.chips('Mode', ids.map((id) => ({ value: id, label: (MODES[id] || {}).label || id, color: (MODES[id] || {}).color })), mode,
+					(next) => { mode = next; drawControls(); });
+				box.replaceChildren(field('Mode', modes), field('Setting', list));
+				drawControls();
+			});
+		}
+	});
+</script>
+</body>
+</html>

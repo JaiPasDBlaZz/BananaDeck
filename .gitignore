@@ -1,0 +1,4 @@
+/target
+/plugin/*.sdPlugin/bin/
+/plugin/*.sdPlugin/logs/
+/dist

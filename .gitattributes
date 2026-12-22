@@ -1,0 +1,4 @@
+# Compared byte for byte by the tests, on every system.
+plugin/*.sdPlugin/icon-packs/** text eol=lf
+*.zip binary
+*.streamDeckProfile binary
