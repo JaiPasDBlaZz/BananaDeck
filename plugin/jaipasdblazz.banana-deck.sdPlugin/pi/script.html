@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Run custom script</title>
+<link rel="stylesheet" href="lib/pi.css">
+<script src="lib/pi.js"></script>
+</head>
+<body>
+<script>
+	const { h, field, keyPreview, SET_MODES } = PI;
+	const HOUR = 3600 * 1000; // file dialog, long script: no short timeout
+	const button = (text, onclick, cls) => h('button', { type: 'button', class: 'pi-button' + (cls ? ' ' + cls : ''), onclick }, text);
+
+	/* Unsaved edits, by script: kept when another key is selected (the page closes). */
+	const drafts = {
+		key: (path) => 'bananadeck.script.' + path,
+		get(path) { try { return JSON.parse(localStorage.getItem(this.key(path))); } catch (e) { return null; } },
+		set(path, draft) {
+			try {
+				if (draft) localStorage.setItem(this.key(path), JSON.stringify(draft));
+				else localStorage.removeItem(this.key(path));
+			} catch (e) { /* no storage: the draft only lives in the page */ }
+		}
+	};
+
+	/* Code field with line numbers. Tab indents, Enter keeps the indentation, Ctrl+S saves. */
+	function codeField(onInput, onSave) {
+		const lines = h('div', { class: 'pi-code-lines', 'aria-hidden': 'true' });
+		const text = h('textarea', { class: 'pi-code-text', wrap: 'off', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', 'aria-label': 'Script' });
+		let marked = null;
+		const draw = () => {
+			const count = text.value.split('\n').length;
+			lines.replaceChildren(...Array.from({ length: count }, (_, i) => h('span', { class: i + 1 === marked ? 'is-error' : null }, String(i + 1))));
+			lines.scrollTop = text.scrollTop;
+		};
+		const insert = (s) => {
+			// execCommand keeps the native undo history.
+			if (!document.execCommand('insertText', false, s)) {
+				text.setRangeText(s, text.selectionStart, text.selectionEnd, 'end');
+				text.dispatchEvent(new Event('input'));
+			}
+		};
+		text.addEventListener('scroll', () => { lines.scrollTop = text.scrollTop; });
+		text.addEventListener('input', () => { marked = null; draw(); onInput(); });
+		text.addEventListener('keydown', (e) => {
+			if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); onSave(); return; }
+			if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+			const start = text.value.lastIndexOf('\n', text.selectionStart - 1) + 1;
+			const before = text.value.slice(start, text.selectionStart);
+			if (e.key === 'Tab' && !e.shiftKey && text.selectionStart === text.selectionEnd) {
+				e.preventDefault();
+				insert(' '.repeat(4 - (before.length % 4)));
+			} else if (e.key === 'Enter') {
+				e.preventDefault();
+				insert('\n' + before.match(/^[ \t]*/)[0] + (/:\s*$/.test(before) ? '    ' : ''));
+			}
+		});
+		return {
+			box: h('div', { class: 'pi-code' }, lines, text),
+			get value() { return text.value; },
+			set value(v) { text.value = v; marked = null; draw(); },
+			mark(line) {
+				marked = line;
+				draw();
+				if (line) text.scrollTop = Math.max(0, (line - 4) * 18);
+			}
+		};
+	}
+
+	PI.start({
+		title: 'Run custom script', icon: 'script', accent: '#7FD6B5',
+		ready(pi) {
+			let base = null; // source on disk when the edit started; null: nothing open
+			let opened = ''; // path of the source shown
+			let busy = false;
+			const ask = (payload, timeout) => pi.request(Object.assign({ request: 'script' }, payload), timeout);
+			const dirty = () => base !== null && code.value !== base;
+
+			/* --- Choosing the script --- */
+			const path = h('input', { class: 'pi-input pi-mono', spellcheck: 'false', 'aria-label': 'Path of the script', value: pi.settings.path || '', placeholder: 'Full path of a .py file', onchange: () => choose(path.value.trim()) });
+			const list = h('div', { class: 'pi-list pi-scripts', role: 'listbox', 'aria-label': 'Scripts' });
+			const pickError = h('p', { class: 'pi-hint is-warn', role: 'alert', hidden: true });
+			const refuse = (error) => { pickError.textContent = error ? error.message : ''; pickError.hidden = !error; };
+			const browse = button('Browse…', () => {
+				browse.disabled = true;
+				ask({ do: 'browse' }, HOUR).then((r) => { refuse(); if (r.path) choose(r.path); }, refuse).finally(() => { browse.disabled = false; });
+			});
+			const name = h('input', { class: 'pi-input', placeholder: 'Name of the new script', 'aria-label': 'Name of the new script', onkeydown: (e) => {
+				if (e.key === 'Enter') create();
+				if (e.key === 'Escape') showNew(false);
+			} });
+			const newRow = h('div', { class: 'pi-unit', hidden: true }, name, button('Create', () => create()));
+			const showNew = (on) => { newRow.hidden = !on; if (on) { name.value = ''; name.focus(); } };
+			const create = () => ask({ do: 'new', name: name.value }).then((r) => { refuse(); showNew(false); choose(r.path); }, refuse);
+
+			function choose(next) {
+				path.value = next;
+				pi.save({ path: next });
+				result.hidden = true;
+				open();
+				drawList();
+			}
+			function drawList() {
+				ask({ do: 'list' }).then((r) => {
+					list.replaceChildren(...r.scripts.map((s) => h('button', {
+						type: 'button', class: 'pi-item', role: 'option', title: s.path,
+						'aria-selected': String(s.path === pi.settings.path), onclick: () => choose(s.path)
+					}, h('span', { class: 'pi-item-title' }, s.name))));
+				}, () => {});
+			}
+
+			/* --- Editor --- */
+			const code = codeField(() => {
+				drafts.set(opened, dirty() ? { base, source: code.value } : null);
+				drawState();
+			}, () => save().catch(() => {}));
+			const status = h('span', { class: 'pi-hint', role: 'status' });
+			const problem = h('div', { class: 'pi-stale', role: 'alert', hidden: true });
+			const saveBtn = button('Save', () => save().catch(() => {}));
+			const runBtn = button('Run in Blender', () => run(), 'is-primary');
+			const editor = h('div', { class: 'pi-field', hidden: true },
+				h('span', { class: 'pi-label' }, 'Code'), code.box, problem,
+				h('div', { class: 'pi-code-bar' }, runBtn, saveBtn, status));
+			const say = (text, ...actions) => { problem.replaceChildren(h('span', {}, text), ...actions); problem.hidden = !text; };
+
+			function drawState() {
+				saveBtn.disabled = busy || !dirty();
+				runBtn.disabled = busy || !pi.online;
+				runBtn.textContent = busy ? 'Running…' : dirty() ? 'Save and run' : 'Run in Blender';
+				status.textContent = dirty() ? 'Unsaved: the key runs the saved version' : 'Saved';
+			}
+			function show(source, draft) {
+				base = draft ? draft.base : source;
+				code.value = draft ? draft.source : source;
+				editor.hidden = false;
+				say('');
+				drawState();
+			}
+			function open() {
+				const wanted = pi.settings.path || '';
+				opened = wanted;
+				base = null;
+				editor.hidden = true;
+				if (!wanted) return;
+				ask({ do: 'read', path: wanted }).then((r) => {
+					if (opened !== wanted) return; // another script was chosen meanwhile
+					refuse();
+					const draft = drafts.get(wanted);
+					show(r.source, draft && draft.source !== r.source ? draft : null);
+				}, (error) => { if (opened === wanted) refuse(error); });
+			}
+			function save() {
+				if (!dirty()) return Promise.resolve();
+				const target = opened, source = code.value;
+				return ask({ do: 'save', path: target, source, base }).then(() => {
+					if (opened !== target) return;
+					base = source;
+					drafts.set(target, dirty() ? { base, source: code.value } : null);
+					say('');
+					drawState();
+				}, (error) => {
+					if (opened === target) explain(error, target);
+					throw error;
+				});
+			}
+			/* Save refused: if the file changed elsewhere, the user picks a version. */
+			function explain(error, target) {
+				const reread = (then) => ask({ do: 'read', path: target }).then((r) => { if (opened === target) then(r.source); }, () => {});
+				const link = (text, then) => h('button', { type: 'button', class: 'pi-link', onclick: () => reread(then) }, text);
+				if (!error.message.includes('outside this panel')) { say('Not saved: ' + error.message); return; }
+				say('Not saved: ' + error.message + '.',
+					link('Use the file', (disk) => { drafts.set(target, null); show(disk); }),
+					link('Keep mine', (disk) => { base = disk; save().catch(() => {}); }));
+			}
+
+			/* --- Running --- */
+			const result = h('div', { class: 'pi-run', role: 'status', hidden: true });
+			function showRun(r) {
+				if (r.path.trim() !== (pi.settings.path || '').trim()) return;
+				const text = [r.output, r.traceback].filter(Boolean).join('\n').trim();
+				result.className = 'pi-run ' + (r.ok ? 'is-ok' : 'is-error');
+				result.replaceChildren(h('b', {}, r.ok ? 'Script finished' : r.error));
+				if (text) result.append(h('pre', { class: 'pi-mono' }, text));
+				else if (r.ok) result.append(h('span', { class: 'pi-hint' }, 'It printed nothing.'));
+				result.hidden = false;
+				// The line only matches if the text shown is the one that ran.
+				if (base !== null) code.mark(!r.ok && !dirty() ? r.line : null);
+			}
+			async function run() {
+				const target = opened;
+				busy = true;
+				drawState();
+				try {
+					await save();
+					showRun((await ask({ do: 'run', path: target, target: pi.settings.target || '' }, HOUR)).run);
+				} catch (e) { /* save refused: already explained */ }
+				busy = false;
+				drawState();
+			}
+
+			/* --- Where it runs --- */
+			let editors = [];
+			const targets = () => [{ value: '', label: 'Auto' }]
+				.concat(SET_MODES.map(([id, m]) => ({ value: 'mode:' + id, label: m.label, group: 'Mode' })))
+				.concat(editors.map((e) => ({ value: 'editor:' + e.ui_type, label: e.label, group: 'Editor' })));
+			const where = PI.pick(targets(), pi.settings.target || '', (target) => { pi.save({ target }); drawWhere(); },
+				{ label: 'Run in', placeholder: 'Search a mode or an editor' });
+			const whereHint = h('p', { class: 'pi-hint' });
+			function drawWhere() {
+				const wanted = pi.settings.target || '';
+				if (where.value !== wanted) where.value = wanted;
+				whereHint.textContent = !wanted ? 'Auto: runs where you are working, in the editor under the mouse.'
+					: wanted.startsWith('mode:') ? 'Blender switches to this mode, then runs the script in the 3D View. The key warns if the active object does not have this mode.'
+					: 'Runs in this editor, wherever the mouse is. The key warns if none is open.';
+			}
+			drawWhere();
+			pi.catalog('editors').then((r) => { editors = (r && r.editors) || []; where.options = targets(); }, () => {});
+
+			const label = h('input', { class: 'pi-input', value: pi.settings.label || '', placeholder: 'Empty: the file name', onchange: () => pi.save({ label: label.value.trim() }) });
+			document.body.append(
+				h('div', { class: 'pi-field' }, h('span', { class: 'pi-label' }, 'Script'), list, path,
+					h('div', { class: 'pi-row' }, browse, button('New script', () => showNew(newRow.hidden))), newRow, pickError),
+				editor, result, h('div', { class: 'pi-field' }, h('span', { class: 'pi-label' }, 'Run in'), where, whereHint), field('Label', label), PI.lookPicker(pi), keyPreview(pi));
+
+			pi.onRun(showRun);
+			pi.onStatus(drawState);
+			pi.onSettings((s) => { drawWhere(); if ((s.path || '') !== opened) { path.value = s.path || ''; open(); drawList(); } });
+			// Edited in another program meanwhile: show the new version, unless there are edits here.
+			addEventListener('focus', () => {
+				if (base === null || dirty() || busy) return;
+				const target = opened;
+				ask({ do: 'read', path: target }).then((r) => { if (opened === target && !dirty() && r.source !== base) show(r.source); }, () => {});
+			});
+			open();
+			drawList();
+		}
+	});
+</script>
+</body>
+</html>

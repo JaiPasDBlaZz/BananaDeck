@@ -1,0 +1,404 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "BananaDeck",
+	"Version": "0.1.3.0",
+	"Author": "JaiPasDBlaZz",
+	"Description": "Drives Blender from the Stream Deck, with the BananaDeck Blender add-on.",
+	"Category": "Blender",
+	"CategoryIcon": "imgs/icon",
+	"Icon": "imgs/icon",
+	"URL": "https://github.com/JaiPasDBlaZz/BananaDeck",
+	"SDKVersion": 2,
+	"Software": {
+		"MinimumVersion": "6.6"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		},
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		},
+		{
+			"Platform": "linux"
+		}
+	],
+	"UUID": "jaipasdblazz.banana-deck",
+	"CodePathWin": "bin/banana-deck.exe",
+	"CodePathMac": "bin/banana-deck-macos",
+	"CodePathLin": "bin/banana-deck-linux-x86_64",
+	"CodePaths": {
+		"x86_64-unknown-linux-gnu": "bin/banana-deck-linux-x86_64",
+		"aarch64-unknown-linux-gnu": "bin/banana-deck-linux-aarch64"
+	},
+	"Profiles": [
+		{
+			"Name": "Blender XL",
+			"DeviceType": 2,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true
+		},
+		{
+			"Name": "Blender Standard",
+			"DeviceType": 0,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true
+		},
+		{
+			"Name": "Blender Mini",
+			"DeviceType": 1,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true
+		},
+		{
+			"Name": "Blender Plus",
+			"DeviceType": 7,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true
+		},
+		{
+			"Name": "Blender Neo",
+			"DeviceType": 9,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true
+		},
+		{
+			"Name": "My Blender 1 XL",
+			"DeviceType": 2,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 2 XL",
+			"DeviceType": 2,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 3 XL",
+			"DeviceType": 2,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 4 XL",
+			"DeviceType": 2,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 5 XL",
+			"DeviceType": 2,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 1 Standard",
+			"DeviceType": 0,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 2 Standard",
+			"DeviceType": 0,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 3 Standard",
+			"DeviceType": 0,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 4 Standard",
+			"DeviceType": 0,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 5 Standard",
+			"DeviceType": 0,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 1 Mini",
+			"DeviceType": 1,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 2 Mini",
+			"DeviceType": 1,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 3 Mini",
+			"DeviceType": 1,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 4 Mini",
+			"DeviceType": 1,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 5 Mini",
+			"DeviceType": 1,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 1 Plus",
+			"DeviceType": 7,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 2 Plus",
+			"DeviceType": 7,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 3 Plus",
+			"DeviceType": 7,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 4 Plus",
+			"DeviceType": 7,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 5 Plus",
+			"DeviceType": 7,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 1 Neo",
+			"DeviceType": 9,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 2 Neo",
+			"DeviceType": 9,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 3 Neo",
+			"DeviceType": 9,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 4 Neo",
+			"DeviceType": 9,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		},
+		{
+			"Name": "My Blender 5 Neo",
+			"DeviceType": 9,
+			"ReadOnly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": false
+		}
+	],
+	"Actions": [
+		{
+			"UUID": "jaipasdblazz.banana-deck.dial",
+			"Name": "Dial",
+			"Tooltip": "Stream Deck Plus dial: adjusts a Blender value, or runs an action per direction and on press",
+			"Icon": "imgs/dial",
+			"PropertyInspectorPath": "pi/dial.html",
+			"States": [
+				{
+					"Image": "imgs/dial",
+					"TitleAlignment": "bottom"
+				}
+			],
+			"Controllers": [
+				"Encoder"
+			],
+			"Encoder": {
+				"layout": "$X1",
+				"TriggerDescription": {
+					"Rotate": "Adjust the value, or run the right / left action",
+					"Push": "Run the press action; hold while turning: fine step"
+				}
+			},
+			"SupportedInMultiActions": false
+		},
+		{
+			"UUID": "jaipasdblazz.banana-deck.mode",
+			"Name": "Mode",
+			"Tooltip": "Switches to a Blender mode; the key of the active mode lights up",
+			"Icon": "imgs/mode",
+			"PropertyInspectorPath": "pi/mode.html",
+			"States": [
+				{
+					"Image": "imgs/mode",
+					"TitleAlignment": "bottom"
+				}
+			],
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": true
+		},
+		{
+			"UUID": "jaipasdblazz.banana-deck.brush",
+			"Name": "Brush",
+			"Tooltip": "Activates a brush; shows size and strength when it is active",
+			"Icon": "imgs/brush",
+			"PropertyInspectorPath": "pi/brush.html",
+			"States": [
+				{
+					"Image": "imgs/brush",
+					"TitleAlignment": "bottom"
+				}
+			],
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": true
+		},
+		{
+			"UUID": "jaipasdblazz.banana-deck.operator",
+			"Name": "Operator",
+			"Tooltip": "Runs a Blender operator with its arguments, opens a menu or picks a tool",
+			"Icon": "imgs/operator",
+			"PropertyInspectorPath": "pi/operator.html",
+			"States": [
+				{
+					"Image": "imgs/operator",
+					"TitleAlignment": "bottom"
+				}
+			],
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": true
+		},
+		{
+			"UUID": "jaipasdblazz.banana-deck.radial",
+			"Name": "Radial Control",
+			"Tooltip": "Adjusts the brush size, strength, weight or angle with the mouse; shows the value",
+			"Icon": "imgs/radial",
+			"PropertyInspectorPath": "pi/radial.html",
+			"States": [
+				{
+					"Image": "imgs/radial",
+					"TitleAlignment": "bottom"
+				}
+			],
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": true
+		},
+		{
+			"UUID": "jaipasdblazz.banana-deck.shortcut",
+			"Name": "Shortcut",
+			"Tooltip": "Sends a key combination to Blender (real keystroke or mode shortcut)",
+			"Icon": "imgs/shortcut",
+			"PropertyInspectorPath": "pi/shortcut.html",
+			"States": [
+				{
+					"Image": "imgs/shortcut",
+					"TitleAlignment": "bottom"
+				}
+			],
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": true
+		},
+		{
+			"UUID": "jaipasdblazz.banana-deck.script",
+			"Name": "Run custom script",
+			"Tooltip": "Runs a Python script (.py) in Blender; the script can be edited in the key's settings",
+			"Icon": "imgs/script",
+			"PropertyInspectorPath": "pi/script.html",
+			"States": [
+				{
+					"Image": "imgs/script",
+					"TitleAlignment": "bottom"
+				}
+			],
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": true
+		},
+		{
+			"UUID": "jaipasdblazz.banana-deck.editor",
+			"Name": "Editor",
+			"Tooltip": "Shows the Blender editor under the mouse; press: the pages follow the editors, or the modes only",
+			"Icon": "imgs/editor",
+			"States": [
+				{
+					"Image": "imgs/editor",
+					"TitleAlignment": "bottom"
+				}
+			],
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": true
+		},
+		{
+			"UUID": "jaipasdblazz.banana-deck.slot",
+			"Name": "Slot",
+			"Tooltip": "Empty key that “Add to deck” fills from Blender",
+			"Icon": "imgs/icon",
+			"PropertyInspectorPath": "pi/slot.html",
+			"States": [
+				{
+					"Image": "imgs/slot-free",
+					"TitleAlignment": "bottom"
+				}
+			],
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false
+		}
+	]
+}

@@ -1,0 +1,286 @@
+# Tests on the three OSes, then binaries and the .streamDeckPlugin package.
+#
+# - Linux x86_64 and aarch64 (OpenDeck), built on Ubuntu 22.04 for an older glibc;
+# - Windows x86_64 (Elgato app);
+# - macOS universal x86_64 + aarch64 (lipo), ad hoc signed (Elgato app).
+# The package holds the four binaries. Then the BananaDeck add-on is built with it: BlueBerry,
+# the bridge, with `addon/` of this repository added (scripts/build_addon.py), after the Python
+# tests of `addon/`. On a release, both are attached to it, with the index.json that lets
+# Blender offer the updates of the add-on, and the release becomes the latest one: the websites
+# link to releases/latest/download/, so they serve it at once.
+name: CI
+
+# When a release is published, and nothing else: no run on a push or on a pull request (those of
+# Dependabot included). By hand from the Actions tab, to check before a release.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+# The package job asks for more, to attach its file to a release.
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  PLUGIN: jaipasdblazz.banana-deck.sdPlugin
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+
+  # Known flaws in the crates of Cargo.lock (RustSec). On its own: it does not hold the package back.
+  audit:
+    name: Dependencies (cargo audit)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        with:
+          tool: cargo-audit
+      - run: cargo audit
+
+  build:
+    name: Binary ${{ matrix.name }}
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-x86_64
+            os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            out: banana-deck-linux-x86_64
+          - name: linux-aarch64
+            os: ubuntu-22.04-arm
+            target: aarch64-unknown-linux-gnu
+            out: banana-deck-linux-aarch64
+          - name: windows
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            out: banana-deck.exe
+          - name: macos
+            os: macos-latest
+            target: aarch64-apple-darwin x86_64-apple-darwin
+            out: banana-deck-macos
+    runs-on: ${{ matrix.os }}
+    # ARM Linux runners are not offered everywhere: the package is built without them.
+    continue-on-error: ${{ matrix.name == 'linux-aarch64' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || matrix.target }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.name }}
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev
+      - name: Build
+        shell: bash
+        run: |
+          mkdir -p out
+          for t in ${{ matrix.target }}; do cargo build --release --locked --target "$t"; done
+          case "${{ runner.os }}" in
+            macOS)
+              lipo -create -output "out/${{ matrix.out }}" \
+                target/aarch64-apple-darwin/release/banana-deck target/x86_64-apple-darwin/release/banana-deck
+              codesign --force --sign - "out/${{ matrix.out }}"
+              lipo -info "out/${{ matrix.out }}"
+              ;;
+            Windows) cp "target/${{ matrix.target }}/release/banana-deck.exe" "out/${{ matrix.out }}" ;;
+            *) cp "target/${{ matrix.target }}/release/banana-deck" "out/${{ matrix.out }}" ;;
+          esac
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bin-${{ matrix.name }}
+          path: out/${{ matrix.out }}
+          if-no-files-found: error
+
+  package:
+    name: .streamDeckPlugin package
+    needs: build
+    if: ${{ !cancelled() && needs.build.result != 'skipped' }}
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: bin-*
+          path: bins
+          merge-multiple: true
+      - name: Assemble
+        run: |
+          set -eu
+          for f in banana-deck-linux-x86_64 banana-deck.exe banana-deck-macos; do
+            test -f "bins/$f" || { echo "missing binary: $f" >&2; exit 1; }
+          done
+          mkdir -p "plugin/$PLUGIN/bin" dist
+          cp bins/* "plugin/$PLUGIN/bin/"
+          cp LICENSE "plugin/$PLUGIN/"
+          chmod +x "plugin/$PLUGIN/bin/"banana-deck-*
+          ls -l "plugin/$PLUGIN/bin"
+          cd plugin && zip -r -X "../dist/${PLUGIN%.sdPlugin}.streamDeckPlugin" "$PLUGIN" -x "$PLUGIN/logs/*"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: streamDeckPlugin
+          path: dist/*.streamDeckPlugin
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/*.streamDeckPlugin --repo "$GITHUB_REPOSITORY" --clobber
+    permissions:
+      contents: write
+
+  # The add-on: the sources of BlueBerry, with `addon/integration/` and the package above
+  # inside, built by scripts/build_addon.py. The two repositories carry the same version at a
+  # release, so the sources of BlueBerry are those of the same tag there (main for a run by hand). Nothing is started in the other repository, and no token
+  # of it is needed: it is public. The release then holds all it takes on Windows, macOS and
+  # Linux: the add-on to install, which installs the plugin, and the plugin package alone.
+  addon-tests:
+    name: Add-on tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11"]  # the one in Blender 5.0, the oldest supported
+        include:
+          - os: ubuntu-latest
+            python: "3.13"  # the one in Blender 5.3
+    env:
+      # Read by addon/tests/conftest.py
+      BLUEBERRY: ${{ github.workspace }}/BlueBerry
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # main: a release of BlueBerry with the same tag may not be out yet, and the `addon` job
+      # below builds from that tag.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JaiPasDBlaZz/BlueBerry
+          path: BlueBerry
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install pytest ruff fake-bpy-module numpy
+      - run: python -m ruff check addon scripts
+      - run: python -m pytest -q
+
+  addon:
+    name: BananaDeck add-on
+    needs: [package, addon-tests]
+    if: ${{ !cancelled() && needs.package.result == 'success' && needs.addon-tests.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+      SOURCES: https://github.com/JaiPasDBlaZz/BlueBerry
+      # Read by scripts/build_addon.py and addon/tests/conftest.py
+      BLUEBERRY: ${{ github.workspace }}/BlueBerry
+      # SHA-256: https://download.blender.org/release/Blender<x.y>/blender-<x.y.z>.sha256
+      # The same Blender as the one that publishes in BlueBerry's CI.
+      BLENDER_VERSION: 5.3.1
+      BLENDER_ARCHIVE: blender-5.3.1-linux-x64.tar.xz
+      BLENDER_SHA256: 32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe
+      # Read by the tools of BlueBerry that find Blender (tools/build_release.py there)
+      BLENDER_BIN: ${{ github.workspace }}/.blender/blender-5.3.1-linux-x64/blender
+    steps:
+      # The tag of BlueBerry comes with its release: when both are published together, wait for it.
+      - name: Wait for the same tag in BlueBerry, up to half an hour
+        if: github.event_name == 'release'
+        run: |
+          for try in $(seq 30); do
+            if git ls-remote --exit-code --tags "$SOURCES" "refs/tags/$TAG"; then exit 0; fi
+            echo "Not there yet ($try/30): tag $TAG in $SOURCES"
+            sleep 60
+          done
+          echo "::error::No tag $TAG in $SOURCES: publish the release $TAG of BlueBerry, then run this job again."
+          exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JaiPasDBlaZz/BlueBerry
+          ref: ${{ github.event.release.tag_name || 'main' }}
+          path: BlueBerry
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: streamDeckPlugin
+          path: ${{ runner.temp }}/plugin
+      - name: Blender from the cache
+        id: cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .blender
+          key: ${{ env.BLENDER_ARCHIVE }}
+      - name: Download Blender
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p .blender
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o "$BLENDER_ARCHIVE" "https://download.blender.org/release/Blender${BLENDER_VERSION%.*}/$BLENDER_ARCHIVE"
+          echo "$BLENDER_SHA256  $BLENDER_ARCHIVE" | sha256sum --check
+          tar -xf "$BLENDER_ARCHIVE" -C "$GITHUB_WORKSPACE/.blender"
+          rm "$BLENDER_ARCHIVE"
+      - name: Libraries Blender needs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libice6 libsm6 libxfixes3 libxi6 libxkbcommon0 libxrender1 libxxf86vm1
+      # The script checks that the add-on holds the bridge of BlueBerry as it is, file for file.
+      # The index.json lists the add-on: attached to the release, it lets Blender offer the
+      # updates (addon/integration/updates.py).
+      - name: Build
+        run: |
+          package=$(ls "$RUNNER_TEMP"/plugin/*.streamDeckPlugin)
+          python scripts/build_addon.py --plugin-package "$package" --repository "$RUNNER_TEMP/release"
+      - name: Install and start it in Blender
+        run: python BlueBerry/tools/smoke_test.py "$RUNNER_TEMP"/release/BananaDeck-addon-*.zip --check scripts/smoke_addon.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: blender-addon
+          path: |
+            ${{ runner.temp }}/release/*.zip
+            ${{ runner.temp }}/release/index.json
+          if-no-files-found: error
+      - name: Attach to the release, which becomes the latest one
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/release"
+          # The same file under a name without the version, for a link that never changes:
+          # releases/latest/download/BananaDeck-addon.zip (the websites, the guide).
+          # index.json names the file with the version: Blender takes that one.
+          cp BananaDeck-addon-[0-9]*.zip BananaDeck-addon.zip
+          gh release upload "$TAG" *.zip index.json --repo "$GITHUB_REPOSITORY" --clobber
+          # A release published as a pre-release becomes the latest one only here, with all its
+          # files: the download links (releases/latest/download/…) never point to a release
+          # without them.
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease=false --latest

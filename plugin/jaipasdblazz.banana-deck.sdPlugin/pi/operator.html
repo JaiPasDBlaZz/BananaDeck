@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Operator</title>
+<link rel="stylesheet" href="lib/pi.css">
+<script src="lib/pi.js"></script>
+<script src="lib/operator-ui.js"></script>
+</head>
+<body>
+<script>
+	PI.start({
+		title: 'Operator', icon: 'operator', accent: '#8AB6F7',
+		ready(pi) {
+			PI.mountOperator(pi, document.body);
+		}
+	});
+</script>
+</body>
+</html>

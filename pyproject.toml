@@ -1,0 +1,23 @@
+# Settings of the tools for the Python part of this repository: `addon/`, what the BananaDeck
+# add-on adds to BlueBerry, and the scripts that build it. No package is built from this file:
+# the plugin is the Rust crate (Cargo.toml), and the add-on is built by scripts/build_addon.py.
+#
+#     python -m pip install pytest ruff fake-bpy-module numpy
+#     python -m ruff check addon scripts && python -m pytest -q
+[tool.ruff]
+line-length = 100
+include = ["addon/**/*.py", "scripts/build_addon.py", "scripts/smoke_addon.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ANN"]
+# Blender's API hands out values of any type.
+ignore = ["ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"addon/tests/*" = ["ANN"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["blueberry"]
+
+[tool.pytest.ini_options]
+testpaths = ["addon/tests"]

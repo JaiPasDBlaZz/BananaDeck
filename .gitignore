@@ -1,0 +1,11 @@
+/target
+/plugin/*.sdPlugin/bin/
+/plugin/*.sdPlugin/logs/
+/dist
+
+# Python (addon/, scripts/)
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/

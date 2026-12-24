@@ -1,0 +1,34 @@
+schema_version = "1.0.0"
+
+# Manifest of the BananaDeck add-on: BlueBerry, the bridge, with `integration/` added
+# (scripts/build_addon.py). Blender extension (≥ 4.2): installable by drag and drop of the .zip
+# or from an extensions repository. `version` is the one of the Stream Deck plugin
+# (Cargo.toml, manifest.json) and of BlueBerry: scripts/release.py writes them together.
+id = "bananadeck"
+version = "0.1.3"
+name = "BananaDeck"
+tagline = "Drive Blender from a Stream Deck (modes, views, shortcuts)"
+maintainer = "jaipasdblazz"
+type = "add-on"
+
+tags = ["System", "User Interface"]
+
+blender_version_min = "5.0.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 jaipasdblazz"]
+website = "https://github.com/JaiPasDBlaZz/BananaDeck"
+support = "https://github.com/JaiPasDBlaZz/BananaDeck/issues"
+
+[permissions]
+network = "Local server; downloads the Stream Deck plugin on demand"
+files = "Installs the Stream Deck plugin and its “Blender” profile"
+clipboard = "Copies a setup command to paste into a terminal"
+
+[build]
+paths_exclude_pattern = [
+    "__pycache__/",
+    "/tests/",
+    ".*",
+    "*.zip",
+]

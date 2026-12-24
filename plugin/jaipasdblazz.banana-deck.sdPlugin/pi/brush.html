@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Brush</title>
+<link rel="stylesheet" href="lib/pi.css">
+<script src="lib/pi.js"></script>
+<script src="lib/brush-ui.js"></script>
+</head>
+<body>
+<script>
+	PI.start({
+		title: 'Brush', icon: 'brush', accent: '#F08A66',
+		ready(pi) {
+			PI.mountBrush(pi, document.body);
+		}
+	});
+</script>
+</body>
+</html>

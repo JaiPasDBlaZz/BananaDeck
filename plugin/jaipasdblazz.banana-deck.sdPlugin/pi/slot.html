@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Slot</title>
+<link rel="stylesheet" href="lib/pi.css">
+<script src="lib/pi.js"></script>
+<script src="lib/operator-ui.js"></script>
+<script src="lib/brush-ui.js"></script>
+</head>
+<body>
+<script>
+	const { h, field, keyPreview } = PI;
+	const KINDS = { operator: 'Operator', tool: 'Tool', menu: 'Menu', brush_asset: 'Brush', property: 'Property', material: 'Material', object: 'Object', node_group: 'Node group' };
+	const py = (v) => {
+		if (typeof v === 'boolean') return v ? 'True' : 'False';
+		if (typeof v === 'string') return "'" + JSON.stringify(v).slice(1, -1).replace(/\\"/g, '"').replace(/'/g, "\\'") + "'";
+		if (typeof v === 'number') return String(v);
+		if (Array.isArray(v)) return '(' + v.map(py).join(', ') + (v.length === 1 ? ',' : '') + ')';
+		if (v && typeof v === 'object') return '{' + Object.entries(v).map(([k, x]) => py(k) + ': ' + py(x)).join(', ') + '}';
+		return 'None';
+	};
+	// What the key does, as Blender Python.
+	const callLine = (c) => {
+		const p = c.payload || {};
+		// Operators, tools, menus and brushes show the full inspector, with its own call line.
+		if (c.kind !== 'property' || typeof p.path !== 'string') return '';
+		const path = p.path.startsWith('bpy.') ? p.path : 'bpy.context.' + p.path;
+		return path + ' = ' + (p.value === undefined || p.value === null ? 'not ' + path : py(p.value));
+	};
+	// Filled with these kinds, the slot shows the full inspector of the matching key.
+	const FULL = { operator: 'mountOperator', tool: 'mountOperator', menu: 'mountOperator', brush_asset: 'mountBrush' };
+	PI.start({
+		title: 'Slot', icon: 'slot', accent: '#8AB6F7',
+		ready(pi) {
+			const body = h('div', { class: 'pi-slot', style: { display: 'flex', flexDirection: 'column', gap: '14px' } });
+			const preview = keyPreview(pi);
+			// The plugin only sends settings when Blender filled the slot: everything is rebuilt, even
+			// for the same kind. Changes made here do not come back.
+			pi.onSettings(() => draw());
+			const kept = { key: pi.keyListeners.slice(), settings: pi.settingsListeners.slice() };
+			// Drops what the panel of the previous content was listening to, and its `pi.save`.
+			const forgetPanel = () => {
+				pi.keyListeners = kept.key.slice();
+				pi.settingsListeners = kept.settings.slice();
+				delete pi.save;
+			};
+			const clearButton = () => {
+				const clear = h('button', { type: 'button', class: 'pi-button', onclick: () => {
+					if (clear.dataset.armed) { pi.settings = {}; pi.save({ content: null }); draw(); return; }
+					clear.dataset.armed = '1'; clear.textContent = 'Confirm: clear';
+					setTimeout(() => { delete clear.dataset.armed; clear.textContent = 'Clear the slot'; }, 3000);
+				} }, 'Clear the slot');
+				return clear;
+			};
+			const origin = (c) => {
+				const p = c.payload || {};
+				const what = p.idname || p.path || p.name || p.relative_asset_identifier || '';
+				return field('Added from Blender', h('div', { class: 'pi-look-text' }, h('b', {}, KINDS[c.kind] || c.kind), h('span', { class: 'pi-mono pi-hint' }, what)));
+			};
+			function draw() {
+				const c = pi.settings.content;
+				forgetPanel();
+				if (!c) {
+					body.replaceChildren(
+						h('div', { class: 'pi-state is-empty', role: 'status' },
+							h('div', { class: 'pi-state-body' },
+								h('span', { class: 'pi-state-title' }, 'Free slot'),
+								h('span', { class: 'pi-state-text' }, 'In Blender, right-click a tool, an operator, a property or an asset, then “Add to deck”. It shows up here.'))),
+						preview);
+					return;
+				}
+				if (FULL[c.kind]) {
+					body.replaceChildren(origin(c), h('div', { class: 'pi-row' }, clearButton()));
+					PI[FULL[c.kind]](pi, body);
+					return;
+				}
+				const label = h('input', { class: 'pi-input', value: c.label || '', onchange: () => { const now = pi.settings.content; pi.save({ content: Object.assign({}, now, { label: label.value.trim() || now.label }) }); } });
+				const line = callLine(c);
+				const code = h('code', { class: 'pi-mono pi-call-text' }, line);
+				const copy = h('button', { type: 'button', class: 'pi-button', onclick: () => {
+					navigator.clipboard.writeText(line).then(() => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1200); }, () => {});
+				} }, 'Copy');
+				body.replaceChildren(
+					origin(c),
+					field('Label', label),
+					line ? field('Call in Blender', h('div', { class: 'pi-call' }, code, copy)) : '',
+					h('div', { class: 'pi-row' }, clearButton()),
+					h('p', { class: 'pi-hint' }, 'Clearing frees the key: Blender can add something else to it.'),
+					preview);
+			}
+			draw();
+			document.body.append(body);
+		}
+	});
+</script>
+</body>
+</html>
